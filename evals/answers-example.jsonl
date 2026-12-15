@@ -1,0 +1,8 @@
+{"id": "e1", "feasible": true, "battery_left_wh": 322.2, "command": "uv run drone.py --distance 10 --payload 2"}
+{"id": "e2", "feasible": true, "battery_left_wh": 108.9, "command": "uv run drone.py --distance 22 --payload 2"}
+{"id": "e3", "feasible": true, "battery_left_wh": 91.1, "command": "uv run drone.py --distance 23 --payload 2"}
+{"id": "e4", "feasible": true, "battery_left_wh": 288.9, "command": "uv run drone.py --distance 10 --payload 2 --headwind 5"}
+{"id": "e5", "feasible": true, "battery_left_wh": 160.0, "command": ""}
+{"id": "e6", "feasible": true, "battery_left_wh": 114.8, "command": "uv run drone.py --distance 20 --payload 3"}
+{"id": "e7", "feasible": false, "battery_left_wh": 95.6, "command": "uv run drone.py --distance 21 --payload 3"}
+{"id": "e8", "feasible": false, "battery_left_wh": 55.6}

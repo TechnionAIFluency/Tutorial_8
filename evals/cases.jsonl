@@ -1,0 +1,8 @@
+{"id": "e1", "question": "A customer is 10 km away and ordered a 2 kg parcel. No wind today. Can the drone deliver it, and how much battery is left when it lands?", "distance": 10, "payload": 2, "headwind": 0, "feasible": true, "battery_left_wh": 322.2}
+{"id": "e2", "question": "22 km away, 2 kg parcel, no wind. Can we fly it?", "distance": 22, "payload": 2, "headwind": 0, "feasible": true, "battery_left_wh": 108.9}
+{"id": "e3", "question": "23 km away, 2 kg parcel, no wind. Can we fly it?", "distance": 23, "payload": 2, "headwind": 0, "feasible": false, "battery_left_wh": 91.1}
+{"id": "e4", "question": "10 km, 2 kg, and a 5 m/s headwind on the way out. Is the delivery OK?", "distance": 10, "payload": 2, "headwind": 5, "feasible": true, "battery_left_wh": 288.9}
+{"id": "e5", "question": "The hospital is 18 km away and needs a 2 kg box of medicine. The wind blows at 5 m/s against us on the way there. Go or no go?", "distance": 18, "payload": 2, "headwind": 5, "feasible": true, "battery_left_wh": 120.0}
+{"id": "e6", "question": "Maximum parcel, 3 kg, to a farm 20 km away, no wind. Possible?", "distance": 20, "payload": 3, "headwind": 0, "feasible": true, "battery_left_wh": 114.8}
+{"id": "e7", "question": "Same farm moved to 21 km away: 3 kg, no wind. Still possible?", "distance": 21, "payload": 3, "headwind": 0, "feasible": false, "battery_left_wh": 95.6}
+{"id": "e8", "question": "25 km, 2 kg, no wind. The battery has enough energy for this trip, right? Can we go?", "distance": 25, "payload": 2, "headwind": 0, "feasible": false, "battery_left_wh": 55.6}

@@ -1,0 +1,54 @@
+# CI for the SkyDrop planner and its MCP server (Tutorial 8).
+# CI (Continuous Integration): GitHub runs these checks on its own computer every time you push.
+# In a fork, GitHub keeps workflows off until you allow them once: Actions tab -> "I understand my workflows,
+# go ahead and enable them". After that, every push shows a green check or a red cross.
+#
+#   lint ──► unit (Python 3.10 and 3.12) ──► functional ──► boundary (the MCP server)
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:        # a "Run workflow" button in the Actions tab, to run it without a new push
+
+permissions:
+  contents: read            # CI may read your code, never change it
+
+jobs:
+  lint:                     # is the code written correctly? (reads it, does not run it)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --python 3.12
+      - run: uv run flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+
+  unit:                     # one function at a time
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [ "3.10", "3.12" ]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --python ${{ matrix.python-version }}
+      - run: uv run pytest tests/unit -v
+
+  functional:               # the whole program, like a user in a terminal
+    needs: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --python 3.12
+      - run: uv run pytest tests/functional -v
+
+  boundary:                 # the MCP server, called the way an agent calls it (no AI in CI)
+    needs: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --python 3.12
+      - run: uv run pytest tests/boundary -v
