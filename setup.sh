@@ -24,8 +24,8 @@ for tool in git uv copilot; do
 done
 ok "git, uv and copilot are installed"
 version=$(copilot --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1)
-oldest=$(printf '%s\n%s\n' "$version" "1.0.118" | sort -V | head -n 1)
-[ -n "$version" ] && [ "$oldest" = "1.0.118" ] || fail "Copilot CLI ${version:-?} is too old: this session needs 1.0.118 or newer." "Run: copilot update"
+oldest=$(printf '%s\n%s\n' "$version" "1.0.128" | sort -V | head -n 1)
+[ -n "$version" ] && [ "$oldest" = "1.0.128" ] || fail "Copilot CLI ${version:-?} is too old: this session needs 1.0.128 or newer." "Run: copilot update"
 ok "Copilot CLI $version"
 if [ "$(uname -s)" = "Linux" ]; then
   command -v bwrap >/dev/null 2>&1 || fail "bubblewrap is missing: the wall cannot be built on Windows/Linux without it." \

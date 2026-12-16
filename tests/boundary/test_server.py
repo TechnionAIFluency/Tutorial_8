@@ -18,9 +18,10 @@ def server():
     try:
         return importlib.import_module("skydrop_server").mcp
     except ModuleNotFoundError as err:
-        if err.name == "skydrop_server":
-            pytest.fail("no skydrop_server.py yet: Part 2 makes it from templates/my_server.py", pytrace=False)
-        pytest.fail(f"skydrop_server.py imports {err.name}, which does not exist: see CHANGE 1", pytrace=False)
+        missing = err.name                       # fail below, outside "except", so the message stays short
+    if missing == "skydrop_server":
+        pytest.fail("no skydrop_server.py yet: Part 2 makes it from templates/my_server.py", pytrace=False)
+    pytest.fail(f"skydrop_server.py imports {missing}, which does not exist: see CHANGE 1", pytrace=False)
 
 
 async def call(args):
