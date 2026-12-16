@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Part 3: give the agent the dispatcher's question (question.md) and watch it use the skydrop tools.
+# Part 3: give the agent the dispatcher's question (question.md) and watch it use your skydrop server.
 # It works on its own. Press Esc twice only if you decide to step in.
 cd "$(dirname "$0")" || exit 1
 unset VIRTUAL_ENV   # a virtual environment left on from another folder would only add warnings

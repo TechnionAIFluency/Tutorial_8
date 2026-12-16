@@ -9,7 +9,15 @@ Your project needs, once:  uv add --dev pytest pytest-asyncio   and a pytest.ini
 """
 import json
 
+import pytest
+
+import my_server
 from my_server import mcp
+
+
+@pytest.fixture(autouse=True)
+def keep_tests_out_of_the_record(tmp_path, monkeypatch):
+    monkeypatch.setattr(my_server, "LOG", tmp_path / "calls.jsonl")      # runs/calls.jsonl is for the agent's calls
 
 
 async def call(name, args):

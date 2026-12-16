@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Set up Tutorial 8 in one go: check your tools, install the packages, run the tests,
-# start the MCP server once (no AI), and open the wall's glass door for it.
+# Set up Tutorial 8 in one go: check your tools, install the packages, run the planner's tests,
+# check the MCP library (no AI), and open the wall's glass door for the server you build in class.
 # Safe to run again: it changes nothing that is already right.
 cd "$(dirname "$0")" || exit 1
 unset VIRTUAL_ENV   # a virtual environment left on from another folder would only add warnings
@@ -15,7 +15,7 @@ step "1. Where you are"
 case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*) fail "This is Git Bash, not Linux." "Open the Ubuntu (WSL) terminal and run ./setup.sh there." ;;
 esac
-[ -f skydrop_server.py ] && [ -f .mcp.json ] || fail "This is not the Tutorial_8 folder." "cd ~/Tutorial_8, then ./setup.sh"
+[ -f drone.py ] && [ -f templates/my_server.py ] || fail "This is not the Tutorial_8 folder." "cd ~/Tutorial_8, then ./setup.sh"
 ok "in $(pwd)"
 
 step "2. Your tools"
@@ -39,16 +39,18 @@ mcp_version=$(uv run --quiet python -c 'import importlib.metadata as m; print(m.
   || fail "The mcp package did not install." "Run uv sync and read the error; then tell your TA."
 ok "installed: mcp $mcp_version"
 
-step "4. The tests"
-result=$(uv run --quiet pytest -q 2>&1 | tail -n 1)
+step "4. The planner's tests (last week's drone.py)"
+result=$(uv run --quiet pytest -q tests/unit tests/functional 2>&1 | tail -n 1)
 case "$result" in
-  *failed*|*error*) fail "The tests fail: $result" "Run uv run pytest -q to see which, and tell your TA." ;;
+  *failed*|*error*) fail "The tests fail: $result" "Run uv run pytest -q tests/unit tests/functional to see which, and tell your TA." ;;
 esac
 ok "$result"
+ok "the server tests (tests/boundary) stay red until you build the server in class: that is expected"
 
-step "5. The MCP server, started the way Copilot starts it (no AI)"
-server=$(uv run --quiet tools/check_server.py 2>&1) || fail "The server did not start." "$server"
-ok "$(echo "$server" | head -n 1)"
+step "5. The MCP library and the planner (no AI)"
+uv run --quiet python -c 'from mcp.server import MCPServer' 2>/dev/null \
+  || fail "The MCP library does not load." "Run uv sync and read the error; then tell your TA."
+ok "the MCP library loads (MCPServer)"
 chmod +x drone ask.sh
 answer=$(./drone --distance 22 --payload 2 | tail -n 1)
 [ "$answer" = "feasible: yes" ] || fail "./drone did not answer." "Run ./drone --distance 22 --payload 2 and tell your TA."
@@ -71,4 +73,5 @@ esac
 
 step "Ready."
 echo "  In class: copilot --sandbox, answer 1 (Yes) to trust the folder, then type /mcp"
+echo "  You build the skydrop server in class (Part 2). Nothing else to do before Monday."
 echo "  When Copilot asks 'Enable autopilot mode', press 3 (Manual Approval). Never 1: it takes the wall down."

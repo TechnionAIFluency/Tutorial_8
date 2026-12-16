@@ -118,14 +118,15 @@ Examples:
 
 ### SC7: the tool menu (the MCP server, Tutorial 8)
 
-`skydrop_server.py` lets an agent use this planner as a tool. It is an **MCP server** named `skydrop`.
+`skydrop_server.py` lets an agent use this planner as a tool. It is an **MCP server** named `skydrop`, made from
+`templates/my_server.py`, and `.mcp.json` tells Copilot how to start it.
 
-- `plan_delivery(distance_km, payload_kg, headwind_ms=0)` plans one delivery with SC1–SC4. It answers in JSON:
-  `distance_km`, `payload_kg`, `headwind_ms`, `energy_used_wh`, `battery_left_wh` (2 decimals), `reserve_wh`,
-  `feasible`. The limit (`reserve_wh`) comes back **with** the number, so the agent never has to remember it.
+- `max_distance_km(payload_kg, headwind_ms=0)` runs SC6 once: the longest delivery, one way, in km, for this parcel
+  and this wind. It answers in JSON: `max_distance_km` and `limits` (`max_payload_kg`, `headwind_below_ms`, read
+  from the constants in `drone.py`, never typed twice). The limits come back **with** the number, so the agent never
+  has to remember them.
 - A refused input (SC3, SC4) comes back as JSON text, `{"error": "..."}`. It is not a crash: the agent reads it and
   tries again.
-- `drone_limits()` returns the limits of the drone, read from the constants in `drone.py` (never typed twice):
-  `battery_wh`, `reserve_wh`, `max_payload_kg`, `max_headwind_ms` (not included).
-- **No tool searches.** There is no "best payload" or "longest distance" tool. Searching for an answer is the agent's
+- Every call is written to `runs/calls.jsonl` (time, inputs, answer), the record you check the agent against.
+- **No tool searches.** There is no "heaviest parcel" tool. Finding the heaviest parcel for a distance is the agent's
   job; the server only runs the planner, once per call.

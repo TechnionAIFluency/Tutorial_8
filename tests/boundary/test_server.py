@@ -1,41 +1,54 @@
 """Boundary tests: call the MCP server the way an agent does (docs/spec.md, SC7).
 
-A boundary test sits where the agent meets your code: the server's menu.
-mcp.call_tool() is the same door Copilot uses, so a tool that is missing,
-misnamed or answers badly fails HERE, before any agent is involved.
+They are red until Part 2, because skydrop_server.py does not exist yet: you make it from templates/my_server.py.
+The tests call the tool through the same door Copilot uses, so a tool that is missing, misnamed or answers
+badly fails HERE, before any agent is involved.
 
-"async def" and "await": the server answers a call a little later, like a
-reply to a message. "await" means: wait here for that reply.
+"async def" and "await": the server answers a call a little later, like a reply to a message.
+"await" means: wait here for that reply.
 """
+import importlib
 import json
 
-import drone
-from skydrop_server import mcp
+import pytest
 
 
-async def call(name, args):
-    """Helper (not a test): call one tool on the menu and read its JSON answer."""
-    result = await mcp.call_tool(name, args)
+def server():
+    """Helper (not a test): the server's menu, or a clear message if skydrop_server.py is not ready yet."""
+    try:
+        return importlib.import_module("skydrop_server").mcp
+    except ModuleNotFoundError as err:
+        if err.name == "skydrop_server":
+            pytest.fail("no skydrop_server.py yet: Part 2 makes it from templates/my_server.py", pytrace=False)
+        pytest.fail(f"skydrop_server.py imports {err.name}, which does not exist: see CHANGE 1", pytrace=False)
+
+
+async def call(args):
+    """Helper (not a test): call max_distance_km on the menu and read its JSON answer."""
+    result = await server().call_tool("max_distance_km", args)
     return json.loads(result.content[0].text)
 
 
-async def test_sc7_plan_delivery_is_on_the_menu():
-    names = {tool.name for tool in await mcp.list_tools()}
-    assert "plan_delivery" in names
+async def test_sc7_max_distance_km_is_on_the_menu():
+    names = {tool.name for tool in await server().list_tools()}
+    assert "max_distance_km" in names, f"the menu has {sorted(names)}: CHANGE 3 names the tool"
 
 
-async def test_sc7_no_tool_searches():
-    names = {tool.name for tool in await mcp.list_tools()}
-    assert not [n for n in names if "best" in n or "max" in n], "searching is the agent's job"
+async def test_sc7_the_answer_is_the_planners_number():
+    out = await call({"payload_kg": 1})                 # SC6: 1 kg, no wind
+    assert out["max_distance_km"] == pytest.approx(24.545, abs=0.001)
 
 
-async def test_sc7_answer_has_the_number_and_the_limit():
-    out = await call("plan_delivery", {"distance_km": 23, "payload_kg": 2})
-    assert out["battery_left_wh"] == 91.11                                  # SC2 table, 23 km
-    assert out["reserve_wh"] == drone.RESERVE_FRACTION * drone.BATTERY_WH  # the limit comes with it
-    assert out["feasible"] is False
+async def test_sc7_the_limits_come_with_the_number():
+    out = await call({"payload_kg": 0.5, "headwind_ms": 6})
+    assert out["limits"]["max_payload_kg"] == 3.0
 
 
 async def test_sc7_refused_input_comes_back_as_text():
-    out = await call("plan_delivery", {"distance_km": 10, "payload_kg": 3.5})   # SC3: over 3 kg
+    out = await call({"payload_kg": 3.5})               # SC3: over 3 kg
     assert "error" in out
+
+
+async def test_sc7_no_tool_searches():
+    names = {tool.name for tool in await server().list_tools()}
+    assert not [n for n in names if "heaviest" in n or "best" in n], "finding the heaviest parcel is the agent's job"

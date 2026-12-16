@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "skydrop": {
-      "type": "stdio",
-      "command": "uv",
-      "args": ["run", "--quiet", "skydrop_server.py"]
-    }
-  }
-}
