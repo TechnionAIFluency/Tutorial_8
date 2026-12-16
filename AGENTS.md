@@ -12,8 +12,7 @@ A small drone-delivery planner (`drone.py`) and the MCP server that lets you use
 
 ## Rules
 
-- Every number you report comes from a tool call: the `skydrop` tools, or `./drone` when that is the tool you are
-  allowed. Never compute or estimate a number yourself.
+- Every number you report comes from a `skydrop` tool call. Never compute or estimate a number yourself.
 - If a tool answers with an `error`, read it, fix the input, and call again.
 - A parcel or a distance you recommend must be **feasible**: check it with `plan_delivery` before you report it, and
   round **down**, never up. A wrong "yes" can drop a drone on a street (docs/spec.md, anti-goals).

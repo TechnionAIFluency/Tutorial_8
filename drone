@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The planner as one short command, for the shell side of Part 4:
+# The planner as one short command (Part 3: check the agent's answer yourself):
 #   ./drone --distance 22 --payload 2
 # It runs drone.py and nothing else, so an allow rule for ./drone allows only the planner.
 exec uv run --quiet "$(dirname "$0")/drone.py" "$@"

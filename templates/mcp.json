@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "my-ground": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--quiet", "my_server.py"]
+    }
+  }
+}

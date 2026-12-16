@@ -49,7 +49,7 @@ ok "$result"
 step "5. The MCP server, started the way Copilot starts it (no AI)"
 server=$(uv run --quiet tools/check_server.py 2>&1) || fail "The server did not start." "$server"
 ok "$(echo "$server" | head -n 1)"
-chmod +x drone ask.sh compare.sh
+chmod +x drone ask.sh
 answer=$(./drone --distance 22 --payload 2 | tail -n 1)
 [ "$answer" = "feasible: yes" ] || fail "./drone did not answer." "Run ./drone --distance 22 --payload 2 and tell your TA."
 ok "./drone works (22 km, 2 kg: $answer)"
@@ -69,10 +69,6 @@ case "$base" in
   *) ok "no glass door needed: the server uses the Python in $base" ;;
 esac
 
-step "7. PyPI, for Part 5 (reading only, nothing is installed)"
-uv run --quiet tools/check_package.py pint >/dev/null 2>&1 || fail "PyPI did not answer." "Check your Wi-Fi; Part 5 needs it."
-ok "PyPI answers"
-
 step "Ready."
-echo "  In class: copilot --sandbox, answer 1 (Yes) to trust the folder, then type /mcp get skydrop"
+echo "  In class: copilot --sandbox, answer 1 (Yes) to trust the folder, then type /mcp"
 echo "  When Copilot asks 'Enable autopilot mode', press 3 (Manual Approval). Never 1: it takes the wall down."

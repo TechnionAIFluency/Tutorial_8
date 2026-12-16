@@ -35,20 +35,21 @@ copilot --sandbox               # then type /mcp get skydrop
 | `.mcp.json` | Tells Copilot how to start the server. Copilot reads it once you trust the folder. |
 | `docs/spec.md` | The spec. SC7 is the tool menu. |
 | `tests/` | `unit/`, `functional/` (Tutorial 7) and `boundary/` (the server). |
-| `tools/check_server.py` | Starts the server as Copilot does and shows its menu. No AI. |
+| `tools/check_server.py` | Starts the servers in a folder's `.mcp.json` as Copilot does and shows their menus. No AI. Works on your own project too. |
 | `question.md`, `ask.sh` | Part 3: the dispatcher's question, and the command that gives it to the agent on autopilot. |
-| `drone`, `compare.sh`, `tools/compare.py` | Part 4: the same questions through the shell and through MCP, measured. |
-| `docs/agent-suggestions.md`, `tools/check_package.py` | Part 5: packages an agent suggested, and a check that reads PyPI and installs nothing. |
-| `runs/calls.jsonl`, `tools/show_calls.py` | Made by the server: one line per `plan_delivery` call. The agent cannot change it; `show_calls.py` prints it, one short line per call. |
-| `templates/my_server.py` | A starting point for your own project's server (M4). |
+| `drone` | The planner as one short command: `./drone --distance 21 --payload 0.5 --headwind 6`. You use it to check the agent's answer. |
+| `tools/check_package.py` | Reads a package's page on PyPI before you install it. Installs nothing. |
+| `runs/calls.jsonl`, `tools/show_calls.py` | Made by the server: one line per `plan_delivery` call. With `ask.sh`'s flags (no shell, no file edits) the agent cannot change it; `show_calls.py` prints it, one short line per call. |
+| `templates/` | Your own project's server (M4): `my_server.py`, `mcp.json` (copy it as `.mcp.json`) and `test_my_server.py`. |
 | `.github/workflows/ci.yml` | CI: lint, unit, functional and boundary tests on every push. |
 | `.github/hooks/` | The Tutorial 7 hook: the agent may read every test, but not change a committed one. |
 
 ## The parts
 
-1. **What an MCP server is.** Start Copilot in the sandbox and see the server on its menu.
-2. **Write your tool.** By hand: a test for `drone_limits`, red; the tool, green.
-3. **The agent calls your ground.** `./ask.sh`: the heaviest parcel for 21 km against a 6 m/s wind.
-4. **Shell or MCP, measured.** `./compare.sh`, then `docs/shell-vs-mcp.md`.
-5. **Check before you install.** `docs/agent-suggestions.md` → `docs/packages-checked.md`.
-6. **Save.** A line in `docs/disclosure.md`, commit, push, CI.
+1. **Use a server.** Start Copilot in the sandbox, see `skydrop` next to the built-in GitHub server, and read what
+   the agent sees.
+2. **Write a tool.** By hand: a test for `drone_limits`, red; the tool, green.
+3. **The agent uses it.** `./ask.sh`: the heaviest parcel for 21 km against a 6 m/s wind. Then check the record.
+4. **Use it safely.** What to know about MCP in any project.
+5. **Save.** A line in `docs/disclosure.md`, commit, push, CI.
+6. **Your project.** Put your own ground behind one tool, with `templates/`.

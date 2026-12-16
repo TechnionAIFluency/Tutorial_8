@@ -30,5 +30,4 @@ uv run evals/score.py evals/answers-example.jsonl
 To make your own answers, ask the agent to answer every question in `evals/cases.jsonl` by **running** `drone.py`,
 and to write the results to `evals/answers.jsonl` in the format above.
 
-The eval is not part of CI: an eval is slow, and an agent costs money. In Tutorial 8, `./compare.sh` (Part 4) uses
-four of these cases (e2, e5, e7, e8) to compare the shell with the MCP server.
+The eval is not part of CI: an eval is slow, and an agent costs money.

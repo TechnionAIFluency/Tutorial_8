@@ -12,8 +12,8 @@ Rules (docs/spec.md, SC7):
   2. A refused input comes back as text the agent can read, not a crash.
   3. No tool searches. Finding the best answer is the agent's job.
 
-Every plan_delivery call is written to runs/calls.jsonl, one line per call: the agent cannot change that record,
-so you can check its story against it.
+Every plan_delivery call is written to runs/calls.jsonl, one line per call. Run through ask.sh (no shell, no file
+edits), the agent cannot change that record, so you can check its story against it.
 
 Copilot starts this file by itself (see .mcp.json). To check it by hand:
     uv run tools/check_server.py

@@ -1,7 +1,7 @@
 """Show the server's call log, one short line per call (no AI).
 
-The server writes every plan_delivery call to runs/calls.jsonl. The agent cannot change that file,
-so it is the record to check the agent's story against.
+The server writes every plan_delivery call to runs/calls.jsonl. Run through ask.sh (no shell, no file edits),
+the agent cannot change that file, so it is the record to check the agent's story against.
 
     uv run tools/show_calls.py          # every logged call
     uv run tools/show_calls.py --last 8 # only the last 8
