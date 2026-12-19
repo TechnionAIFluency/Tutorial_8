@@ -49,7 +49,35 @@ calling it again and again until it knows. Last, you connect a server from the i
 2. **Build your server.** Copy the template, change four places, and wrap `max_distance_km`. The server tests go
    from red to green, and Copilot shows `skydrop` connected.
 3. **Copilot uses it.** `./ask.sh`: the heaviest parcel for 21 km against a 6 m/s wind. Then check the record.
-4. **Servers from the internet.** Find one in a registry, check who publishes it, connect Context7, ask it one question.
+4. **Servers from the internet.** Find one, check who publishes it, connect Context7, ask it one question. Then: do you
+   need a server at all?
 5. **Save.** A line in `docs/disclosure.md`, commit, push, CI.
 
 Homework (M4): the same template, around your own ground.
+
+## Where to find MCP servers
+
+| Where | Address | What you find there |
+| --- | --- | --- |
+| Copilot | `/mcp`, then **→** to *Online* | **/** and type, **Enter** to search, **Enter** on a row, then **1 · Details**. Read the Details; do not press Install. |
+| The official MCP Registry | [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io) | Every published server. Anyone can publish: the first part of the name says who. |
+| GitHub MCP Registry | [github.com/mcp](https://github.com/mcp) | GitHub's own catalogue of MCP servers. |
+| Reference servers | [github.com/modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | Seven small example servers from the MCP project (Fetch, Git, Time…). Read one to learn. |
+
+Before you connect one, ask: **who publishes it, local or remote, does it need a key, which tools?** A name proves
+nothing: searching "context7" in the official registry also finds another user's copy and a paid service by another
+company. Building your own? The `mcp-builder` skill in
+[github.com/anthropics/skills](https://github.com/anthropics/skills) gives good advice, but its Python uses the old
+name `FastMCP`, which fails with the `mcp` version here: write `MCPServer`, as in `templates/my_server.py`.
+
+## Do you need a server at all?
+
+Ask in order, and stop at the first yes. A server is code you run and look after: build one only when 1–4 say no.
+
+| | Ask | If yes |
+| --- | --- | --- |
+| 1 | Could a fixed script or a for loop do it, with no judgement? | A script. No agent (the for-loop test). |
+| 2 | Is it know-how: steps, conventions, "how we do X here"? | A skill, or `AGENTS.md` (Week 5). |
+| 3 | Is it a one-off, with a command the agent already has (`git`, `uv`, `pytest`)? | The shell, with a narrow allow rule (Week 4). |
+| 4 | Does a trusted server for it already exist? | Connect it: find, then judge (Context7, today). |
+| 5 | Is it your own tool, called often, needing limits, approval and a record? | Build a server from the template (`skydrop`, today). |
