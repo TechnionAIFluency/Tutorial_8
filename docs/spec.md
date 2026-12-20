@@ -118,8 +118,8 @@ Examples:
 
 ### SC7: the tool menu (the MCP server, Tutorial 8)
 
-`skydrop_server.py` lets an agent use this planner as a tool. It is an **MCP server** named `skydrop`, made from
-`templates/my_server.py`, and `.mcp.json` tells Copilot how to start it.
+`skydrop_server.py` lets an agent use this planner as a tool. It is an **MCP server** named `skydrop` (ready-made in
+`ready/`), and `.mcp.json` tells Copilot how to start it.
 
 - `max_distance_km(payload_kg, headwind_ms=0)` runs SC6 once: the longest delivery, one way, in km, for this parcel
   and this wind. It answers in JSON: `max_distance_km` and `limits` (`max_payload_kg`, `headwind_below_ms`, read

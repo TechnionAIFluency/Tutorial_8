@@ -1,6 +1,6 @@
 """Boundary tests: call the MCP server the way an agent does (docs/spec.md, SC7).
 
-They are red until Part 2, because skydrop_server.py does not exist yet: you make it from templates/my_server.py.
+They are red until Part 2, because skydrop_server.py is not in the project folder yet: you copy it from ready/.
 The tests call the tool through the same door Copilot uses, so a tool that is missing, misnamed or answers
 badly fails HERE, before any agent is involved.
 
@@ -20,8 +20,8 @@ def server():
     except ModuleNotFoundError as err:
         missing = err.name                       # fail below, outside "except", so the message stays short
     if missing == "skydrop_server":
-        pytest.fail("no skydrop_server.py yet: Part 2 makes it from templates/my_server.py", pytrace=False)
-    pytest.fail(f"skydrop_server.py imports {missing}, which does not exist: see CHANGE 1", pytrace=False)
+        pytest.fail("no skydrop_server.py yet: Part 2 copies it from ready/", pytrace=False)
+    pytest.fail(f"skydrop_server.py imports {missing}, which does not exist: copy it again from ready/", pytrace=False)
 
 
 async def call(args):
@@ -32,7 +32,7 @@ async def call(args):
 
 async def test_sc7_max_distance_km_is_on_the_menu():
     names = {tool.name for tool in await server().list_tools()}
-    assert "max_distance_km" in names, f"the menu has {sorted(names)}: CHANGE 3 names the tool"
+    assert "max_distance_km" in names, f"the menu has {sorted(names)}: copy the server again from ready/"
 
 
 async def test_sc7_the_answer_is_the_planners_number():

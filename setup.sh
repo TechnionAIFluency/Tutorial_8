@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Set up Tutorial 8 in one go: check your tools, install the packages, run the planner's tests,
-# check the MCP library (no AI), and open the wall's glass door for the server you build in class.
+# check the MCP library (no AI), and open the wall's glass door for the server you add in class.
 # Safe to run again: it changes nothing that is already right.
 cd "$(dirname "$0")" || exit 1
 unset VIRTUAL_ENV   # a virtual environment left on from another folder would only add warnings
@@ -45,7 +45,7 @@ case "$result" in
   *failed*|*error*) fail "The tests fail: $result" "Run uv run pytest -q tests/unit tests/functional to see which, and tell your TA." ;;
 esac
 ok "$result"
-ok "the server tests (tests/boundary) stay red until you build the server in class: that is expected"
+ok "the server tests (tests/boundary) stay red until you add the server in class: that is expected"
 
 step "5. The MCP library and the planner (no AI)"
 uv run --quiet python -c 'from mcp.server import MCPServer' 2>/dev/null \
@@ -73,5 +73,5 @@ esac
 
 step "Ready."
 echo "  In class: copilot --sandbox, answer 1 (Yes) to trust the folder, then type /mcp"
-echo "  You build the skydrop server in class (Part 2). Nothing else to do before Monday."
+echo "  You add the skydrop server in class (Part 2). Nothing else to do before Monday."
 echo "  When Copilot asks 'Enable autopilot mode', press 3 (Manual Approval). Never 1: it takes the wall down."

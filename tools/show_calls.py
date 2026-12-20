@@ -1,6 +1,6 @@
 """Show the server's record of calls, one short line per call (no AI).
 
-The server (made from templates/my_server.py) writes every tool call to runs/calls.jsonl. Run through ask.sh
+The server (skydrop_server.py) writes every tool call to runs/calls.jsonl. Run through ask.sh
 (no shell, no file edits), the agent cannot change that file, so it is the record to check the agent's story against.
 
     uv run tools/show_calls.py          # every call in the record

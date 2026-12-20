@@ -20,7 +20,7 @@ calling it again and again until it knows. Last, you connect a server from the i
 | Word | Meaning here |
 | --- | --- |
 | **MCP** (Model Context Protocol) | A standard way for an agent to find and call tools. Like one plug shape that fits every socket. |
-| **MCP server** | A small program that offers tools to an agent. You make `skydrop_server.py`; its menu has `max_distance_km`. |
+| **MCP server** | A small program that offers tools to an agent. Yours is `skydrop_server.py`; its menu has `max_distance_km`. |
 | **Tool** | One thing the agent can ask for, with a name, a description, typed inputs and an answer. |
 | **Schema** | The form the agent fills in for a tool: `payload_kg` must be a number, and so on. Built from the type hints. |
 | **Boundary test** | A test that calls the server the way an agent does (`tests/boundary/`). |
@@ -31,7 +31,8 @@ calling it again and again until it knows. Last, you connect a server from the i
 | Path | What it is for |
 | --- | --- |
 | `drone.py` | The planner (Tutorial 7). SC1–SC6 are built and tested. |
-| `templates/my_server.py`, `templates/mcp.json` | The server and its config, with four places marked CHANGE. Part 2: you copy them to `skydrop_server.py` and `.mcp.json`. M4: you copy them again for your own ground. |
+| `ready/skydrop_server.py`, `ready/mcp.json` | The skydrop server and its config, ready to use. Part 2: you copy them into this folder (as `skydrop_server.py` and `.mcp.json`) and read the server's four parts. |
+| `templates/my_server.py`, `templates/mcp.json` | The same server with four places marked CHANGE, for your own ground (M4). |
 | `docs/spec.md` | The spec. SC7 is the tool menu. |
 | `tests/` | `unit/`, `functional/` (Tutorial 7) and `boundary/` (the server: red until Part 2). |
 | `tools/check_server.py` | Reaches every server in a folder's `.mcp.json` as Copilot does (local or remote) and shows their menus. No AI. Works on your own project too. |
@@ -46,8 +47,8 @@ calling it again and again until it knows. Last, you connect a server from the i
 ## The parts
 
 1. **What MCP is.** An API against MCP; the menu; what the agent sees; the GitHub server Copilot already has.
-2. **Build your server.** Copy the template, change four places, and wrap `max_distance_km`. The server tests go
-   from red to green, and Copilot shows `skydrop` connected.
+2. **Your server.** The tests first: red. Copy the ready server, read its four parts, run the tests again: green.
+   Copilot shows `skydrop` connected.
 3. **Copilot uses it.** `./ask.sh`: the heaviest parcel for 21 km against a 6 m/s wind. Then check the record.
 4. **Servers from the internet.** Find one, check who publishes it, connect Context7, ask it one question. Then: do you
    need a server at all?

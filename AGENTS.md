@@ -1,7 +1,7 @@
 # Tutorial_8: SkyDrop delivery planner, with an MCP server
 
 A small drone-delivery planner (`drone.py`) and the MCP server that lets you use it as a tool (`skydrop_server.py`,
-made in class from `templates/my_server.py`).
+copied in class from `ready/`).
 `docs/spec.md` is the source of truth.
 
 ## Commands

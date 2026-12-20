@@ -1,7 +1,7 @@
 """An MCP server for one function of your ground. Copy it, then change the four places marked CHANGE.
 
-In class (Tutorial 8, Part 2) you copy it to skydrop_server.py and wrap drone.max_distance_km.
-For your project (M4) you copy it again and wrap your own ground (your solver, simulator or evaluator).
+The class example is ready/skydrop_server.py (Tutorial 8, Part 2): this file with the four places filled in for the
+drone planner. For your project (M4) you copy this file and wrap your own ground (your solver, simulator or evaluator).
 
 Three rules (Tutorial_8, docs/spec.md, SC7):
   1. send the limits back with the numbers;
